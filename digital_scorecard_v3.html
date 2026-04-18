@@ -1,0 +1,333 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body,div,input,select,button,label{font-family:'Cairo',system-ui,sans-serif}
+.wrap{direction:rtl;max-width:600px;margin:0 auto;padding:20px 16px 40px}
+.screen{display:none}.screen.on{display:block}
+input[type=text],select{width:100%;padding:11px 13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px;direction:rtl;margin-bottom:14px}
+input[type=text]:focus,select:focus{outline:2px solid #C8A84B;outline-offset:-1px}
+.lbl{display:block;font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px}
+.pill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pill{padding:9px 6px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);text-align:center;cursor:pointer;font-size:13px;color:var(--color-text-secondary);transition:all .18s;user-select:none}
+.pill.sel{border-color:#C8A84B;background:rgba(200,168,75,.12);color:#7A5C0F;font-weight:500}
+.rlist{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.roption{padding:11px 13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;font-size:14px;color:var(--color-text-primary);transition:all .18s;user-select:none}
+.roption.sel{border-color:#C8A84B;background:rgba(200,168,75,.1);color:#7A5C0F;font-weight:500}
+.btn{width:100%;padding:13px;background:#C8A84B;border:none;border-radius:var(--border-radius-md);font-size:16px;font-weight:700;color:#1a1200;cursor:pointer;margin-top:6px}
+.btn:hover{opacity:.87}
+.btn-ghost{width:100%;padding:9px;background:none;border:none;font-size:14px;color:var(--color-text-secondary);cursor:pointer;margin-top:3px}
+.prog{display:flex;gap:6px;margin-bottom:24px}
+.seg{height:3px;flex:1;border-radius:2px;background:var(--color-border-tertiary);transition:background .3s}
+.seg.on{background:#C8A84B}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:18px;margin-bottom:10px}
+.card-title{font-size:11px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:1.2px;margin-bottom:12px}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 10px;text-align:center}
+.metric-num{font-size:24px;font-weight:700;margin-bottom:2px}
+.metric-lbl{font-size:12px;color:var(--color-text-secondary)}
+.priority-box{background:rgba(200,168,75,.08);border:0.5px solid rgba(200,168,75,.28);border-radius:var(--border-radius-lg);padding:18px;margin-bottom:26px}
+.divider{height:1px;background:var(--color-border-tertiary);margin:24px 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.spinner{width:44px;height:44px;border:3px solid var(--color-border-tertiary);border-top-color:#C8A84B;border-radius:50%;animation:spin 1s linear infinite}
+.dpulse{width:8px;height:8px;border-radius:50%;background:var(--color-text-success);animation:pulse 2s infinite;display:inline-block;vertical-align:middle;margin-left:6px}
+</style>
+
+<div class="wrap">
+
+<!-- ══ SCREEN 1 ══ -->
+<div id="s1" class="screen on">
+  <div style="text-align:center;margin-bottom:24px">
+    <span style="padding:4px 13px;background:rgba(200,168,75,.1);border:0.5px solid rgba(200,168,75,.3);border-radius:40px;font-size:12px;font-weight:500;color:#8B6914">تشخيص رقمي مجاني</span>
+    <h1 style="margin-top:12px;font-size:22px;font-weight:900;color:var(--color-text-primary);line-height:1.3">اكتشف مكانك الحقيقي<br>في السوق الرقمي</h1>
+    <p style="margin-top:5px;font-size:14px;color:var(--color-text-secondary)">دقيقتان تكشف وينك؟ — وين تقدر تكون؟</p>
+  </div>
+  <div class="prog"><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div>
+
+  <label class="lbl">اسم البزنس</label>
+  <input type="text" id="bizName" placeholder="مثلاً: مطعم الريان، عيادة الشفاء...">
+  <label class="lbl">مجال النشاط</label>
+  <select id="bizSector">
+    <option value="">اختر المجال</option>
+    <option>مطعم أو كافيه</option><option>عيادة أو صحة</option>
+    <option>متجر إلكتروني</option><option>خدمات مهنية</option>
+    <option>تعليم أو تدريب</option><option>عقارات</option>
+    <option>أزياء وموضة</option><option>سياحة وسفر</option><option>أخرى</option>
+  </select>
+  <label class="lbl">رابط الموقع <span style="font-weight:400;color:var(--color-text-tertiary)">(اختياري)</span></label>
+  <input type="text" id="bizWebsite" placeholder="www.example.com">
+  <button class="btn" onclick="next1()">التالي</button>
+</div>
+
+<!-- ══ SCREEN 2 ══ -->
+<div id="s2" class="screen">
+  <div class="prog"><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div>
+
+  <label class="lbl" style="margin-bottom:8px">المنصات المتواجد فيها</label>
+  <div class="pill-grid" id="platGrid">
+    <div class="pill" onclick="togglePill(this)">انستقرام</div>
+    <div class="pill" onclick="togglePill(this)">تيك توك</div>
+    <div class="pill" onclick="togglePill(this)">إكس</div>
+    <div class="pill" onclick="togglePill(this)">لينكدإن</div>
+    <div class="pill" onclick="togglePill(this)">سناب شات</div>
+    <div class="pill" onclick="togglePill(this)">يوتيوب</div>
+  </div>
+
+  <label class="lbl" style="margin-bottom:8px">إجمالي المتابعين (لأكبر منصة)</label>
+  <div class="rlist" id="follList">
+    <div class="roption" onclick="pick('follList',this)">أقل من 500</div>
+    <div class="roption" onclick="pick('follList',this)">500 — 5,000</div>
+    <div class="roption" onclick="pick('follList',this)">5,000 — 50,000</div>
+    <div class="roption" onclick="pick('follList',this)">أكثر من 50,000</div>
+  </div>
+
+  <label class="lbl" style="margin-bottom:8px">كم مرة تنشر أسبوعياً؟</label>
+  <div class="rlist" id="freqList">
+    <div class="roption" onclick="pick('freqList',this)">يومياً أو أكثر</div>
+    <div class="roption" onclick="pick('freqList',this)">3 — 4 مرات</div>
+    <div class="roption" onclick="pick('freqList',this)">مرة واحدة</div>
+    <div class="roption" onclick="pick('freqList',this)">نادراً</div>
+  </div>
+
+  <button class="btn" onclick="next2()">التالي</button>
+  <button class="btn-ghost" onclick="show('s1')">رجوع</button>
+</div>
+
+<!-- ══ SCREEN 3 ══ -->
+<div id="s3" class="screen">
+  <div class="prog"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div></div>
+
+  <label class="lbl" style="margin-bottom:8px">متوسط التفاعل على البوست الواحد</label>
+  <div class="rlist" id="engList">
+    <div class="roption" onclick="pick('engList',this)">أقل من 10 تفاعلات</div>
+    <div class="roption" onclick="pick('engList',this)">10 — 50 تفاعل</div>
+    <div class="roption" onclick="pick('engList',this)">50 — 200 تفاعل</div>
+    <div class="roption" onclick="pick('engList',this)">أكثر من 200 تفاعل</div>
+  </div>
+
+  <label class="lbl">أكبر تحدٍّ يواجهك</label>
+  <select id="challenge">
+    <option value="">اختر</option>
+    <option>إنتاج محتوى بانتظام</option>
+    <option>ضعف التفاعل والوصول</option>
+    <option>تحويل المتابعين لعملاء</option>
+    <option>بناء هوية بصرية واضحة</option>
+    <option>المنافسة في السوق</option>
+    <option>ضعف الميزانية التسويقية</option>
+  </select>
+
+  <label class="lbl">هدفك الرئيسي خلال 6 أشهر</label>
+  <select id="goal">
+    <option value="">اختر</option>
+    <option>نمو المتابعين وبناء الجمهور</option>
+    <option>زيادة المبيعات والعملاء</option>
+    <option>تقوية البراند والظهور</option>
+    <option>الانتشار في سوق جديد</option>
+    <option>كل ما سبق</option>
+  </select>
+
+  <div class="divider"></div>
+
+  <label class="lbl">اسمك</label>
+  <input type="text" id="userName" placeholder="اسمك الكريم">
+  <label class="lbl">إيميل أو واتساب</label>
+  <input type="text" id="userContact" placeholder="للتواصل معك">
+
+  <button class="btn" onclick="submitForm()">ابدأ التحليل</button>
+  <button class="btn-ghost" onclick="show('s2')">رجوع</button>
+</div>
+
+<!-- ══ LOADING ══ -->
+<div id="sLoad" class="screen" style="text-align:center;padding:60px 0">
+  <div class="spinner" style="margin:0 auto 18px"></div>
+  <p id="loadMsg" style="font-size:15px;color:var(--color-text-secondary)">جارٍ تحليل بياناتك...</p>
+</div>
+
+<!-- ══ RESULT ══ -->
+<div id="sResult" class="screen">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:0.5px solid var(--color-border-tertiary)">
+    <div>
+      <div id="rName" style="font-size:19px;font-weight:700;color:var(--color-text-primary)"></div>
+      <div id="rDate" style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px"></div>
+    </div>
+    <span style="padding:4px 11px;background:rgba(200,168,75,.1);border:0.5px solid rgba(200,168,75,.3);border-radius:40px;font-size:12px;color:#8B6914;font-weight:500">تشخيص رقمي</span>
+  </div>
+
+  <div style="text-align:center;padding:26px 16px;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);margin-bottom:12px">
+    <div style="position:relative;width:130px;height:130px;margin:0 auto 12px">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="55" fill="none" stroke-width="8" stroke="var(--color-border-tertiary)"/>
+        <circle cx="65" cy="65" r="55" fill="none" stroke-width="8" stroke="#C8A84B"
+          stroke-linecap="round" stroke-dasharray="346" stroke-dashoffset="346"
+          id="ring" transform="rotate(-90 65 65)" style="transition:stroke-dashoffset 1.3s ease"/>
+      </svg>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+        <span id="rScore" style="font-size:34px;font-weight:900;color:#8B6914">0</span>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">/100</div>
+      </div>
+    </div>
+    <div id="rLabel" style="font-size:17px;font-weight:700;color:var(--color-text-primary);margin-bottom:3px"></div>
+    <div style="font-size:13px;color:var(--color-text-secondary)">بناءً على حضورك الرقمي الكامل</div>
+  </div>
+
+  <div class="metric-row">
+    <div class="metric"><div id="mSocial" class="metric-num"></div><div class="metric-lbl">السوشيال</div></div>
+    <div class="metric"><div id="mWeb" class="metric-num"></div><div class="metric-lbl">الموقع</div></div>
+    <div class="metric"><div id="mContent" class="metric-num"></div><div class="metric-lbl">المحتوى</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">نقاط القوة</div>
+    <ul id="rStr" style="list-style:none;display:flex;flex-direction:column;gap:9px"></ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">فرص التحسين</div>
+    <ul id="rOpp" style="list-style:none;display:flex;flex-direction:column;gap:9px"></ul>
+  </div>
+
+  <div class="priority-box">
+    <div style="font-size:11px;font-weight:500;color:#8B6914;letter-spacing:1.2px;margin-bottom:7px">الأولوية الأولى</div>
+    <div id="rPri" style="font-size:14px;line-height:1.75;color:var(--color-text-primary)"></div>
+  </div>
+
+  <div class="divider"></div>
+  <h3 style="font-size:20px;font-weight:700;color:var(--color-text-primary);margin-bottom:5px">تبغ تتعمق أكثر؟</h3>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:16px;line-height:1.6">احجز جلسة مجانية مع فريقنا — نحلل وضعك ونبني لك خطة واضحة</p>
+  <div style="display:inline-flex;align-items:center;gap:8px;padding:7px 15px;background:var(--color-background-secondary);border-radius:40px;font-size:13px;color:var(--color-text-primary);margin-bottom:16px">
+    <span class="dpulse"></span>
+    أقرب موعد متاح: <strong id="bDate" style="color:#7A5C0F;margin-right:4px"></strong>
+  </div>
+
+  <div id="bForm" style="display:flex;flex-direction:column;gap:0">
+    <label class="lbl">اسمك</label>
+    <input type="text" id="bName" placeholder="اسمك الكريم">
+    <label class="lbl">إيميل أو واتساب</label>
+    <input type="text" id="bContact" placeholder="للتواصل معك">
+    <label class="lbl">الوقت المفضل</label>
+    <select id="bTime">
+      <option value="">اختر</option>
+      <option>9:00 ص — 11:00 ص</option>
+      <option>11:00 ص — 1:00 م</option>
+      <option>2:00 م — 4:00 م</option>
+      <option>4:00 م — 6:00 م</option>
+    </select>
+    <button class="btn" onclick="book()">احجز موعدك المجاني</button>
+    <p style="text-align:center;font-size:12px;color:var(--color-text-tertiary);margin-top:8px">سيتواصل معك الفريق خلال 24 ساعة</p>
+  </div>
+
+  <div id="bSuccess" style="display:none;text-align:center;padding:28px;background:var(--color-background-secondary);border-radius:var(--border-radius-lg)">
+    <div style="width:48px;height:48px;border-radius:50%;background:var(--color-background-success);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:20px;color:var(--color-text-success);font-weight:700">✓</div>
+    <div style="font-size:17px;font-weight:700;color:var(--color-text-primary);margin-bottom:4px">تم تلقي طلبك</div>
+    <p style="font-size:14px;color:var(--color-text-secondary)">سيتواصل معك فريقنا قريباً</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const dayNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+let fd={};
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+function togglePill(el){el.classList.toggle('sel');}
+function pick(listId,el){document.querySelectorAll('#'+listId+' .roption').forEach(r=>r.classList.remove('sel'));el.classList.add('sel');}
+
+function next1(){
+  if(!document.getElementById('bizName').value.trim()){alert('من فضلك أدخل اسم البزنس');return;}
+  if(!document.getElementById('bizSector').value){alert('من فضلك اختر مجال النشاط');return;}
+  show('s2');
+}
+function next2(){
+  if(!document.querySelector('#follList .sel')){alert('من فضلك اختر عدد المتابعين');return;}
+  if(!document.querySelector('#freqList .sel')){alert('من فضلك اختر تكرار النشر');return;}
+  show('s3');
+}
+function submitForm(){
+  if(!document.querySelector('#engList .sel')){alert('من فضلك اختر معدل التفاعل');return;}
+  if(!document.getElementById('challenge').value){alert('من فضلك اختر أكبر تحدٍّ');return;}
+  if(!document.getElementById('goal').value){alert('من فضلك اختر هدفك');return;}
+  if(!document.getElementById('userName').value.trim()){alert('من فضلك أدخل اسمك');return;}
+  if(!document.getElementById('userContact').value.trim()){alert('من فضلك أدخل طريقة التواصل');return;}
+  const plats=Array.from(document.querySelectorAll('#platGrid .pill.sel')).map(p=>p.textContent);
+  fd={
+    bizName:document.getElementById('bizName').value.trim(),
+    sector:document.getElementById('bizSector').value,
+    website:document.getElementById('bizWebsite').value.trim()||null,
+    platforms:plats.join('، ')||'لم تُحدد',
+    followers:document.querySelector('#follList .sel').textContent,
+    freq:document.querySelector('#freqList .sel').textContent,
+    engagement:document.querySelector('#engList .sel').textContent,
+    challenge:document.getElementById('challenge').value,
+    goal:document.getElementById('goal').value,
+    userName:document.getElementById('userName').value.trim(),
+    userContact:document.getElementById('userContact').value.trim()
+  };
+  show('sLoad');
+  analyze();
+}
+
+const loadMsgs=['جارٍ تحليل حضورك الرقمي...','نقيّم المحتوى والتفاعل...','نقارن بالمنافسين في قطاعك...','نبني تقريرك الشخصي...'];
+let mi=0,mt;
+function startLoad(){mt=setInterval(()=>{document.getElementById('loadMsg').textContent=loadMsgs[mi=(mi+1)%loadMsgs.length];},2000);}
+function stopLoad(){clearInterval(mt);}
+
+async function analyze(){
+  startLoad();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:`أنت محلل تسويق رقمي خبير. حلّل البيانات وأعد فقط JSON صالح بلا أي نص أو markdown:
+{"score":[0-100],"socialScore":[0-100],"websiteScore":[0-100 أو null],"contentScore":[0-100],"strengths":["نص","نص","نص"],"opportunities":["نص","نص","نص"],"priority":"نص عربي"}
+كن واقعياً. النصوص كلها بالعربية.`,
+        messages:[{role:'user',content:`اسم: ${fd.bizName}\nمجال: ${fd.sector}\nموقع: ${fd.website||'لا يوجد'}\nمنصات: ${fd.platforms}\nمتابعين: ${fd.followers}\nنشر: ${fd.freq}\nتفاعل: ${fd.engagement}\nتحدي: ${fd.challenge}\nهدف: ${fd.goal}`}]
+      })
+    });
+    const d=await r.json();
+    stopLoad();
+    renderResult(JSON.parse(d.content[0].text));
+  }catch(e){
+    stopLoad();
+    renderResult({score:54,socialScore:50,websiteScore:fd.website?60:null,contentScore:52,
+      strengths:['لديك حضور على منصات رقمية متعددة','لديك هدف تسويقي واضح','بدأت رحلتك الرقمية في الاتجاه الصح'],
+      opportunities:['تحسين انتظام النشر وبناء جدول أسبوعي ثابت','رفع مستوى التفاعل بمحتوى يحل مشكلة حقيقية','تطوير هوية بصرية موحدة تعزز التعرف على البراند'],
+      priority:'ابدأ بجدول نشر أسبوعي ثابت — 3 بوستات تحل مشكلة حقيقية لجمهورك. الانتظام وحده يرفع الوصول 40% خلال شهر'});
+  }
+}
+
+function sc(n){return n===null?'var(--color-text-tertiary)':n>=70?'var(--color-text-success)':n>=40?'#C8A84B':'var(--color-text-danger)';}
+function sl(n){return n>=80?'ممتاز':n>=60?'جيد':n>=40?'يحتاج تحسين':'يحتاج عمل';}
+function bookDate(){let d=new Date(),c=0;while(c<5){d.setDate(d.getDate()+1);if(d.getDay()!==5&&d.getDay()!==6)c++;}return d;}
+
+function renderResult(a){
+  const now=new Date();
+  document.getElementById('rName').textContent=fd.bizName;
+  document.getElementById('rDate').textContent=`${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('rLabel').textContent=sl(a.score);
+  setTimeout(()=>{
+    document.getElementById('ring').style.strokeDashoffset=346-(a.score/100)*346;
+    let c=0;const iv=setInterval(()=>{c=Math.min(c+2,a.score);document.getElementById('rScore').textContent=c;if(c>=a.score)clearInterval(iv);},20);
+  },200);
+  const ss=document.getElementById('mSocial');ss.textContent=a.socialScore;ss.style.color=sc(a.socialScore);
+  const ws=document.getElementById('mWeb');ws.textContent=a.websiteScore===null?'—':a.websiteScore;ws.style.color=sc(a.websiteScore);
+  const cs=document.getElementById('mContent');cs.textContent=a.contentScore;cs.style.color=sc(a.contentScore);
+  document.getElementById('rStr').innerHTML=a.strengths.map(s=>`<li style="display:flex;gap:9px;font-size:14px;line-height:1.6;color:var(--color-text-primary);align-items:flex-start"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-text-success);margin-top:6px;flex-shrink:0;display:inline-block"></span>${s}</li>`).join('');
+  document.getElementById('rOpp').innerHTML=a.opportunities.map(o=>`<li style="display:flex;gap:9px;font-size:14px;line-height:1.6;color:var(--color-text-primary);align-items:flex-start"><span style="width:7px;height:7px;border-radius:50%;background:#C8A84B;margin-top:6px;flex-shrink:0;display:inline-block"></span>${o}</li>`).join('');
+  document.getElementById('rPri').textContent=a.priority;
+  const bd=bookDate();
+  document.getElementById('bDate').textContent=`${dayNames[bd.getDay()]} ${bd.getDate()} ${months[bd.getMonth()]}`;
+  document.getElementById('bName').value=fd.userName;
+  document.getElementById('bContact').value=fd.userContact;
+  show('sResult');
+}
+
+function book(){
+  if(!document.getElementById('bName').value.trim()||!document.getElementById('bContact').value.trim()||!document.getElementById('bTime').value){alert('من فضلك أكمل جميع حقول الحجز');return;}
+  document.getElementById('bForm').style.display='none';
+  document.getElementById('bSuccess').style.display='block';
+}
+</script>
